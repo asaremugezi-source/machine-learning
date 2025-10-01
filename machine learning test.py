@@ -72,7 +72,6 @@ class neural_network:
             try:
                 scale_factor = (6./(previous+i))**.5
                 y = matrix([[(random.uniform(-1,1))*scale_factor for a in range(i)] for j in range(previous)])
-                #y = matrix([[j%3 for a in range(i)] for j in range(previous)])
                 self.layers.append(y)
             except UnboundLocalError:
                 pass
@@ -88,10 +87,9 @@ class neural_network:
             if i == self.depth - 1:
                 return value
             for j in range(value.cols):
-                value[j] = (value[j] > 0)*value[j] #ReLu
-                pass
+                value[j] = (value[j] > 0)*value[j]
 
-    def evaluate(self, reward, learning_rate = 2**-8, clip_value = 1.0):
+    def evaluate(self, reward, learning_rate = 2**-16, clip_value = 1.0):
         while True:
             index = len(self.activations)-1
             a = self.layers[index].transpose()
@@ -102,7 +100,7 @@ class neural_network:
             for i in range(self.layers[index].rows):
                 for j in range(self.layers[index].cols):
                     nudge = (learning_rate)*(reward[j])*x[i]
-                    self.layers[index][i,j] -= nudge
+                    self.layers[index][i,j] -= nudge 
                     if self.layers[index][i, j] > clip_value:
                         self.layers[index][i, j] = clip_value
                     elif self.layers[index][i, j] < -clip_value:
@@ -112,23 +110,39 @@ class neural_network:
             reward.cols -= 1
             reward *= a
             index -= 1
-A = neural_network([2,10,10,10,1])
 
+                
+
+A = neural_network([1,7,7,3,1])
 count = 0
-t0 = time.time()
+loss = 1
+total = 0
+full_score = 0
 while True:
-    x = matrix([[random.randint(0,1),random.randint(0,1)]])
-    #x = matrix([[count%2,(count//2)%2]])
-    a = A.output(x)
+    """
     xor = (x[0] ^ x[1])
-    A.evaluate(matrix([[a[0]-xor,0]]))
+    AND = x[0] and x[1]
+    """
+    a = A.output(matrix([[total]]))
+    choice = random.uniform(0,1)
+    if a[0] > choice:
+        roll = random.randint(1,6)
+        scale = total*(roll == 1) + roll*(roll != 1)
+        total = (roll != 1)*(total+roll)
+        goal = roll != 1
+    else:
+        goal = 0
+        scale = total
+        full_score += total
+        total = 0
+    if a[0] < 0:
+        goal = 2**-4
+        scale = 2**8
+    A.evaluate(matrix([[scale*(a[0]-goal),0]]))
     count += 1
-    if count % 100000 == 0:
-        print(count//10000,time.time()-t0)
-        t0 = time.time()              
-    if count % 100000 < 10:
-        print(x[0],x[1],round(a[0],7))
-        pass
+    if count % 10000 < 10 or total > 20:
+        print(scale, total, round(a[0],4), int(a[0] > choice))
+        
     
     
             
