@@ -113,11 +113,13 @@ class neural_network:
 
                 
 
-A = neural_network([1,7,7,3,1])
+A = neural_network([1,10,100,10,1])
 count = 0
 loss = 1
 total = 0
 full_score = 0
+flag = True
+prev_total = -1
 while True:
     """
     xor = (x[0] ^ x[1])
@@ -140,8 +142,16 @@ while True:
         scale = 2**8
     A.evaluate(matrix([[scale*(a[0]-goal),0]]))
     count += 1
-    if count % 10000 < 10 or total > 20:
-        print(scale, total, round(a[0],4), int(a[0] > choice))
+    if count % 10000 == 0:
+        flag = True
+        print()
+    if flag:
+        if total > prev_total:
+            print(scale, total, round(a[0],4), int(a[0] > choice))
+            prev_total = total
+        else:
+            flag = False
+            prev_total = -1
         
     
     
