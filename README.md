@@ -1,1 +1,1 @@
-A basic feed foreward neural network created in pure python without using libraries such as numpy/tensorflow etc. At present it just learns XOR as a domonstration, since python is poorly optimised it ends up being quite slow especially in Cpython (a bit faster in pypy).
+A basic feed foreward neural network created in pure python without using libraries such as numpy/tensorflow etc. At present it just learns XOR as a demonstration, since python is poorly optimised it ends up being quite slow especially in Cpython (a bit faster in pypy).
