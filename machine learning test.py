@@ -112,8 +112,8 @@ class neural_network:
             reward.cols -= 1
             reward *= a
             index -= 1
-A = neural_network([2,10,10,10,1])
-
+        
+A = neural_network([2,20,50,20,1])
 count = 0
 t0 = time.time()
 while True:
@@ -123,10 +123,10 @@ while True:
     xor = (x[0] ^ x[1])
     A.evaluate(matrix([[a[0]-xor,0]]))
     count += 1
-    if count % 100000 == 0:
+    if count % 10000 == 0:
         print(count//10000,time.time()-t0)
         t0 = time.time()              
-    if count % 100000 < 10:
+    if count % 10000 < 10:
         print(x[0],x[1],round(a[0],7))
         pass
     
